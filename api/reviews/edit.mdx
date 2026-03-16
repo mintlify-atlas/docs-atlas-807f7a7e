@@ -1,0 +1,66 @@
+---
+title: 'Edit a review'
+description: 'Update the rating or comment of an existing review. Only the review author can edit it.'
+---
+
+<Info>This endpoint requires a valid Bearer token. Only the author of the review can edit it.</Info>
+
+## Endpoint
+
+**PUT** `/api/reviews/:id`
+
+## Authentication
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained from login. Format: `Bearer <token>`
+</ParamField>
+
+## Path parameters
+
+<ParamField path="id" type="integer" required>
+  The ID of the review to update.
+</ParamField>
+
+## Request body
+
+At least one of the following fields must be provided.
+
+<ParamField body="rating" type="integer">
+  Updated rating. Must be an integer between 1 and 5.
+</ParamField>
+
+<ParamField body="comment" type="string">
+  Updated comment text.
+</ParamField>
+
+## Response
+
+Returns `200 OK` on success.
+
+```json
+{
+  "message": "Reseña actualizada correctamente"
+}
+```
+
+## Errors
+
+| Status | Description |
+| ------ | ----------- |
+| 401    | Missing or invalid Bearer token. |
+| 403    | The authenticated user is not the author of the review. |
+| 404    | Review not found. |
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request PUT \
+  --url https://api.example.com/api/reviews/7 \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{ "rating": 5, "comment": "Even better than I thought!" }'
+```
+
+</CodeGroup>

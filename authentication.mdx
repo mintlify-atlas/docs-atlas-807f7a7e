@@ -1,0 +1,125 @@
+---
+title: 'Authentication'
+description: 'The Sena Shopping API uses JWT Bearer token authentication for all protected endpoints.'
+---
+
+## Overview
+
+The API uses JSON Web Tokens (JWT) for authentication. After logging in, you receive a token that must be included in the `Authorization` header of every request to a protected endpoint.
+
+## Obtaining a token
+
+Send a `POST` request to `/api/auth/login` with your credentials:
+
+```bash
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "user@example.com", "password": "yourpassword"}'
+```
+
+A successful response returns a token:
+
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+
+Store this token securely. It is required for all authenticated requests.
+
+## Token payload
+
+The JWT payload contains three fields that are decoded and attached to `req.user` on every authenticated request:
+
+<ResponseField name="id" type="number" required>
+  The user's unique database ID.
+</ResponseField>
+
+<ResponseField name="role" type="string" required>
+  The user's role. One of `usuario`, `emprendedor`, or `administrador`.
+</ResponseField>
+
+<ResponseField name="email" type="string" required>
+  The user's email address.
+</ResponseField>
+
+## Using the token
+
+Include the token in the `Authorization` header using the `Bearer` scheme:
+
+```
+Authorization: Bearer <token>
+```
+
+### Example requests
+
+<CodeGroup>
+
+```bash Get current user profile
+curl http://localhost:3000/api/users/profile \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+```
+
+```bash Create a product (entrepreneur only)
+curl -X POST http://localhost:3000/api/products \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." \
+  -F "name=Handmade Bag" \
+  -F "price=45000" \
+  -F "image=@/path/to/image.jpg"
+```
+
+```bash Access admin endpoint
+curl http://localhost:3000/api/admin/users \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+```
+
+</CodeGroup>
+
+## User roles
+
+The token's `role` field determines which endpoints a user can access. The three available roles are:
+
+| Role | Description |
+|---|---|
+| `usuario` | Standard buyer account |
+| `emprendedor` | Seller/entrepreneur account |
+| `administrador` | Platform administrator |
+
+See [Roles](/concepts/roles) for a full breakdown of permissions per role.
+
+## Error responses
+
+<Warning>
+  All protected routes return an error if the token is missing, invalid, or does not have the required role.
+</Warning>
+
+**401 Unauthorized** — Returned when:
+- No `Authorization` header is present
+- The header is malformed (missing the `Bearer` prefix or token)
+- The token is expired or its signature is invalid
+
+```json
+{ "message": "No autorizado, token requerido" }
+```
+
+```json
+{ "message": "Token inválido o expirado" }
+```
+
+**403 Forbidden** — Returned when the token is valid but the user's role is not permitted to access the endpoint:
+
+```json
+{ "message": "Acceso denegado: no tienes permisos" }
+```
+
+## How the server validates tokens
+
+The `verifyToken` middleware in `src/middlewares/auth.middleware.js` handles all token validation:
+
+1. Reads the `Authorization` header from the request.
+2. Extracts the token from the `Bearer <token>` string.
+3. Verifies the token signature using `JWT_SECRET` from your `.env`.
+4. Attaches the decoded payload (`id`, `role`, `email`) to `req.user`.
+5. Calls `next()` to pass the request to the route handler.
+
+See [Middleware](/concepts/middleware) for implementation details.

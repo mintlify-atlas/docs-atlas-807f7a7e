@@ -1,0 +1,72 @@
+---
+title: 'List entrepreneurs'
+description: 'Retrieve all registered users with the emprendedor role.'
+---
+
+Returns an array of all entrepreneur accounts. This endpoint is public and requires no authentication.
+
+<Note>
+  Only users with the role `emprendedor` are included in this response.
+</Note>
+
+## Request
+
+**GET** `/api/entrepreneurs`
+
+No parameters or headers required.
+
+## Response
+
+Returns an array of entrepreneur objects.
+
+<ResponseField name="id" type="integer" required>
+  Unique identifier for the entrepreneur.
+</ResponseField>
+
+<ResponseField name="full_name" type="string" required>
+  Full name of the entrepreneur.
+</ResponseField>
+
+<ResponseField name="email" type="string" required>
+  Email address of the entrepreneur.
+</ResponseField>
+
+<ResponseField name="phone" type="string" required>
+  Contact phone number.
+</ResponseField>
+
+<ResponseField name="role" type="string" required>
+  User role. Always `"emprendedor"` for entries returned by this endpoint.
+</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request GET \
+  --url https://api.example.com/api/entrepreneurs
+```
+
+</CodeGroup>
+
+### 200 response
+
+```json
+[
+  {
+    "id": 1,
+    "full_name": "Maria Lopez",
+    "email": "maria@example.com",
+    "phone": "+57 310 000 0001",
+    "role": "emprendedor"
+  },
+  {
+    "id": 2,
+    "full_name": "Carlos Gomez",
+    "email": "carlos@example.com",
+    "phone": "+57 320 000 0002",
+    "role": "emprendedor"
+  }
+]
+```

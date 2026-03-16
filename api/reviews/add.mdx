@@ -1,0 +1,62 @@
+---
+title: 'Add a review'
+description: 'Submit a review for a product. Each user can only review a given product once.'
+---
+
+<Info>This endpoint requires a valid Bearer token.</Info>
+
+## Endpoint
+
+**POST** `/api/reviews`
+
+## Authentication
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained from login. Format: `Bearer <token>`
+</ParamField>
+
+## Request body
+
+<ParamField body="product_id" type="integer" required>
+  The ID of the product to review.
+</ParamField>
+
+<ParamField body="rating" type="integer" required>
+  Rating for the product. Must be an integer between 1 and 5.
+</ParamField>
+
+<ParamField body="comment" type="string">
+  Optional written comment accompanying the rating.
+</ParamField>
+
+## Response
+
+Returns `201 Created` on success.
+
+```json
+{
+  "message": "Reseña agregada correctamente"
+}
+```
+
+## Errors
+
+| Status | Description |
+| ------ | ----------- |
+| 400    | Missing required fields (`product_id` or `rating`). |
+| 400    | User has already submitted a review for this product. |
+| 401    | Missing or invalid Bearer token. |
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request POST \
+  --url https://api.example.com/api/reviews \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{ "product_id": 42, "rating": 4, "comment": "Great product!" }'
+```
+
+</CodeGroup>

@@ -1,0 +1,52 @@
+---
+title: "Deactivate account"
+description: "Deactivate the authenticated user's account."
+---
+
+<Warning>This action deactivates your account. Once deactivated, you may lose access to the platform. Contact support if you need to reactivate your account.</Warning>
+
+## Endpoint
+
+**PUT** `/api/users/darse-de-baja`
+
+## Authorization
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained after login. Format: `Bearer <token>`
+</ParamField>
+
+## Body parameters
+
+No body parameters are required for this endpoint.
+
+## Response
+
+### 200 — Success
+
+```json
+{ "message": "Cuenta desactivada correctamente" }
+```
+
+### 401 — Unauthorized
+
+Returned when the Authorization header is missing or the token is invalid.
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request PUT \
+  --url https://api.example.com/api/users/darse-de-baja \
+  --header 'Authorization: Bearer <your_token>'
+```
+
+</CodeGroup>
+
+<ResponseExample>
+
+```json 200
+{ "message": "Cuenta desactivada correctamente" }
+```
+
+</ResponseExample>

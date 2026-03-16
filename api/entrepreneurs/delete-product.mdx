@@ -1,0 +1,60 @@
+---
+title: 'Delete product'
+description: 'Permanently delete a product listing owned by the authenticated entrepreneur.'
+---
+
+Permanently removes the specified product. Only the entrepreneur who owns the product can delete it.
+
+<Warning>
+  This action is irreversible. The product and its associated data will be permanently deleted.
+</Warning>
+
+<Info>
+  This endpoint requires a valid Bearer token and the `emprendedor` role.
+</Info>
+
+## Request
+
+**DELETE** `/api/entrepreneurs/:id`
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  The ID of the product to delete.
+</ParamField>
+
+### Headers
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained after login. Format: `Bearer <token>`.
+</ParamField>
+
+## Response
+
+### 200
+
+```json
+{
+  "message": "Producto eliminado correctamente"
+}
+```
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request DELETE \
+  --url https://api.example.com/api/entrepreneurs/42 \
+  --header 'Authorization: Bearer <token>'
+```
+
+</CodeGroup>
+
+## Error responses
+
+| Status | Description |
+|--------|-------------|
+| `401`  | No token provided or token is invalid. |
+| `403`  | Authenticated user does not have the `emprendedor` role, or does not own the product. |
+| `404`  | No product found with the given ID. |

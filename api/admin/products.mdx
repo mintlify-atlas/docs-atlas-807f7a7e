@@ -1,0 +1,32 @@
+---
+title: 'List all products'
+description: 'Retrieve all products on the platform with full details, including entrepreneur information. Requires administrator role.'
+---
+
+<Warning>This endpoint is restricted to users with the `administrador` role.</Warning>
+
+## Endpoint
+
+**GET** `/api/admin/productos`
+
+## Authentication
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token for a user with the `administrador` role. Format: `Bearer <token>`
+</ParamField>
+
+## Response
+
+Returns `200 OK` with an array of all products. Each product includes full details and the associated entrepreneur's information.
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request GET \
+  --url https://api.example.com/api/admin/productos \
+  --header 'Authorization: Bearer <admin-token>'
+```
+
+</CodeGroup>

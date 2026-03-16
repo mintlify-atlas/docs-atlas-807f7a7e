@@ -1,0 +1,52 @@
+---
+title: 'Remove a review'
+description: 'Delete a review. The review author or an administrator can remove it.'
+---
+
+<Info>This endpoint requires a valid Bearer token. The authenticated user must be either the review author or an administrator.</Info>
+
+## Endpoint
+
+**DELETE** `/api/reviews/:id`
+
+## Authentication
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained from login. Format: `Bearer <token>`
+</ParamField>
+
+## Path parameters
+
+<ParamField path="id" type="integer" required>
+  The ID of the review to delete.
+</ParamField>
+
+## Response
+
+Returns `200 OK` on success.
+
+```json
+{
+  "message": "Reseña eliminada correctamente"
+}
+```
+
+## Errors
+
+| Status | Description |
+| ------ | ----------- |
+| 401    | Missing or invalid Bearer token. |
+| 403    | The authenticated user is neither the review author nor an administrator. |
+| 404    | Review not found. |
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request DELETE \
+  --url https://api.example.com/api/reviews/7 \
+  --header 'Authorization: Bearer <token>'
+```
+
+</CodeGroup>

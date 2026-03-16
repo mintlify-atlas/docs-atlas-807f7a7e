@@ -1,0 +1,46 @@
+---
+title: 'Remove a review (admin)'
+description: 'Delete any review from the platform for moderation purposes. Requires administrator role.'
+---
+
+<Note>This endpoint is intended for content moderation. Administrators can remove any review regardless of authorship.</Note>
+
+<Warning>This endpoint is restricted to users with the `administrador` role.</Warning>
+
+## Endpoint
+
+**DELETE** `/api/admin/reviews/:id`
+
+## Authentication
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token for a user with the `administrador` role. Format: `Bearer <token>`
+</ParamField>
+
+## Path parameters
+
+<ParamField path="id" type="integer" required>
+  The ID of the review to delete.
+</ParamField>
+
+## Response
+
+Returns `200 OK` on success.
+
+```json
+{
+  "message": "Reseña eliminada"
+}
+```
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request DELETE \
+  --url https://api.example.com/api/admin/reviews/7 \
+  --header 'Authorization: Bearer <admin-token>'
+```
+
+</CodeGroup>

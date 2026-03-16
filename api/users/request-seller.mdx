@@ -1,0 +1,60 @@
+---
+title: "Request seller role"
+description: "Submit a request to upgrade the authenticated user's role from usuario to emprendedor."
+---
+
+<Info>This endpoint is restricted to users with the `usuario` role. Users who are already `emprendedor` or `administrador` will receive a 403 error.</Info>
+
+## Endpoint
+
+**PUT** `/api/users/solicitar-vendedor`
+
+## Authorization
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained after login. Format: `Bearer <token>`. The token must belong to a user with the `usuario` role.
+</ParamField>
+
+## Body parameters
+
+No body parameters are required for this endpoint.
+
+## Response
+
+### 200 — Success
+
+```json
+{ "message": "Solicitud enviada correctamente" }
+```
+
+### 401 — Unauthorized
+
+Returned when the Authorization header is missing or the token is invalid.
+
+### 403 — Forbidden
+
+Returned when the authenticated user already has the `emprendedor` or `administrador` role.
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request PUT \
+  --url https://api.example.com/api/users/solicitar-vendedor \
+  --header 'Authorization: Bearer <your_token>'
+```
+
+</CodeGroup>
+
+<ResponseExample>
+
+```json 200
+{ "message": "Solicitud enviada correctamente" }
+```
+
+```json 403
+{ "message": "No tienes permiso para realizar esta acción" }
+```
+
+</ResponseExample>

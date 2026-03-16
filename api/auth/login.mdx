@@ -1,0 +1,96 @@
+---
+title: 'Login'
+description: 'Authenticate a user and receive a JWT for use in subsequent requests.'
+---
+
+Authenticates a user with their email and password. On success, returns a signed JWT that must be included as a Bearer token in all authenticated requests.
+
+<Info>
+  This endpoint does not require authentication.
+</Info>
+
+## Request body
+
+<ParamField body="email" type="string" required>
+  The email address associated with the account.
+</ParamField>
+
+<ParamField body="password" type="string" required>
+  The account password.
+</ParamField>
+
+## Response
+
+<ResponseField name="message" type="string" required>
+  Confirmation message (`"Login exitoso"`).
+</ResponseField>
+
+<ResponseField name="token" type="string" required>
+  Signed JWT. Include this value as a Bearer token in the `Authorization` header of subsequent authenticated requests.
+</ResponseField>
+
+<ResponseField name="user" type="object" required>
+  Object containing the authenticated user's profile.
+  <Expandable title="properties">
+    <ResponseField name="id" type="number" required>
+      Unique numeric identifier for the user.
+    </ResponseField>
+    <ResponseField name="full_name" type="string" required>
+      Full name of the user.
+    </ResponseField>
+    <ResponseField name="email" type="string" required>
+      Email address of the user.
+    </ResponseField>
+    <ResponseField name="role" type="string" required>
+      Role assigned to the user (`usuario` or `emprendedor`).
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Examples
+
+<CodeGroup>
+
+```bash cURL
+curl --request POST \
+  --url https://api.senashopping.com/api/auth/login \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "email": "maria@example.com",
+    "password": "securepassword123"
+  }'
+```
+
+```json Request body
+{
+  "email": "maria@example.com",
+  "password": "securepassword123"
+}
+```
+
+```json 200 response
+{
+  "message": "Login exitoso",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJtYXJpYUBleGFtcGxlLmNvbSIsImlhdCI6MTcwMDAwMDAwMH0.abc123",
+  "user": {
+    "id": 1,
+    "full_name": "Maria Garcia",
+    "email": "maria@example.com",
+    "role": "usuario"
+  }
+}
+```
+
+</CodeGroup>
+
+<Note>
+  Use the returned `token` value as a Bearer token for authenticated endpoints:
+  `Authorization: Bearer <token>`
+</Note>
+
+## Error responses
+
+| Status | Description |
+| ------ | ----------- |
+| `400`  | One or more required fields (`email`, `password`) are missing. |
+| `400`  | The provided credentials are invalid (wrong email or password). |

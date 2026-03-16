@@ -1,0 +1,61 @@
+---
+title: 'Product suggestions'
+description: 'Search for products by name to power autocomplete and search suggestion UIs.'
+---
+
+<Note>This is a public endpoint. No authentication is required.</Note>
+
+## Endpoint
+
+```
+GET /api/products/suggestions
+```
+
+## Query parameters
+
+<ParamField query="q" type="string" required placeholder="zapatos">
+  The search query string. Must be at least 1 character. Returns an empty array if omitted or blank.
+</ParamField>
+
+## Response
+
+Returns an array of products whose names match the query. Returns `[]` when `q` is empty or not provided.
+
+<ResponseField name="[]" type="object[]">
+  Array of matching product objects.
+
+  <Expandable title="properties">
+    <ResponseField name="id" type="integer">
+      Unique identifier for the product.
+    </ResponseField>
+    <ResponseField name="name" type="string">
+      Display name of the product.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request GET \
+  --url 'https://api.example.com/api/products/suggestions?q=zapatos'
+```
+
+</CodeGroup>
+
+### 200 response
+
+```json
+[
+  { "id": 5, "name": "Zapatos artesanales de cuero" },
+  { "id": 9, "name": "Zapatos bordados a mano" }
+]
+```
+
+### 200 response (empty query)
+
+```json
+[]
+```

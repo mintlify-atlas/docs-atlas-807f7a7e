@@ -1,0 +1,127 @@
+---
+title: 'Middleware'
+description: 'Custom Express middleware used in Sena Shopping for authentication, role-based authorization, and image uploads.'
+---
+
+## Overview
+
+The API uses three custom middleware functions that are composed together on protected routes:
+
+1. `verifyToken` — validates the JWT and populates `req.user`
+2. `verificarRol` — checks `req.user.role` against the allowed roles for the route
+3. `upload` — handles multipart image uploads via multer and Cloudinary
+
+## `verifyToken`
+
+**File:** `src/middlewares/auth.middleware.js`
+
+Validates the JWT token from the `Authorization` request header and attaches the decoded payload to `req.user`.
+
+```js
+const jwt = require("jsonwebtoken");
+
+const verifyToken = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+  if (!authHeader) return res.status(401).json({ message: "No autorizado, token requerido" });
+
+  const token = authHeader.split(" ")[1];
+  if (!token) return res.status(401).json({ message: "Token inválido" });
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = decoded;
+    next();
+  } catch (error) {
+    return res.status(401).json({ message: "Token inválido o expirado" });
+  }
+};
+
+module.exports = { verifyToken };
+```
+
+**Behavior:**
+
+- Reads `req.headers.authorization` and expects the format `Bearer <token>`.
+- Splits the header on a space and takes the second part as the token.
+- Verifies the token with `JWT_SECRET` using `jsonwebtoken`.
+- On success, sets `req.user` to the decoded payload (`{ id, role, email }`) and calls `next()`.
+- Returns `401` if the header is missing, the token is absent, or verification fails.
+
+## `verificarRol`
+
+**File:** `src/middlewares/verificarRol.js`
+
+A middleware factory that accepts one or more permitted role strings and returns an Express middleware function. It must be used **after** `verifyToken`, since it reads `req.user`.
+
+```js
+const verificarRol = (...rolesPermitidos) => {
+  return (req, res, next) => {
+    if (!req.user) return res.status(401).json({ message: "No autorizado" });
+    if (!rolesPermitidos.includes(req.user.role)) {
+      return res.status(403).json({ message: "Acceso denegado: no tienes permisos" });
+    }
+    next();
+  };
+};
+
+module.exports = verificarRol;
+```
+
+**Behavior:**
+
+- Uses rest parameters (`...rolesPermitidos`) so any number of roles can be passed.
+- Returns `401` if `req.user` is not set (i.e., `verifyToken` was not run first).
+- Returns `403` if `req.user.role` is not in the permitted roles array.
+- Calls `next()` if the role is allowed.
+
+## `upload` (multer + Cloudinary)
+
+**File:** `src/middlewares/upload.middleware.js`
+
+Handles multipart form-data file uploads. Images are stored directly in Cloudinary using the `multer-storage-cloudinary` package, so no local disk storage is required.
+
+The middleware wraps `multer` configured with a Cloudinary storage engine. Route handlers access the uploaded file via `req.file` (single upload) or `req.files` (multiple uploads).
+
+<Note>
+  Cloudinary credentials must be set in your `.env` file: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`.
+</Note>
+
+## Composing middleware on a route
+
+Middleware is applied in order as arguments to the Express route method. The pattern for a protected route that also accepts an image upload is:
+
+```js
+const { verifyToken } = require("../middlewares/auth.middleware");
+const verificarRol = require("../middlewares/verificarRol");
+const upload = require("../middlewares/upload.middleware");
+const { createProduct } = require("../controllers/productController");
+
+// Only entrepreneurs can create a product; the route also accepts a single image
+router.post(
+  "/",
+  verifyToken,
+  verificarRol("emprendedor"),
+  upload.single("image"),
+  createProduct
+);
+```
+
+Execution order:
+
+1. `verifyToken` — validates the JWT and sets `req.user`
+2. `verificarRol("emprendedor")` — confirms `req.user.role === "emprendedor"`
+3. `upload.single("image")` — processes the uploaded file and attaches it to `req.file`
+4. `createProduct` — the route controller
+
+<Warning>
+  Always place `verifyToken` before `verificarRol`. The role check depends on `req.user` being set by the token middleware.
+</Warning>
+
+## Error response reference
+
+| Status | Middleware | Cause |
+|---|---|---|
+| `401` | `verifyToken` | Missing `Authorization` header |
+| `401` | `verifyToken` | Malformed header or invalid/expired token |
+| `401` | `verificarRol` | `req.user` not set (token middleware skipped) |
+| `403` | `verificarRol` | User's role not in the permitted roles list |

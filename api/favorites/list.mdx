@@ -1,0 +1,52 @@
+---
+title: "List favorites"
+description: "Retrieve all products saved to the authenticated user's favorites list."
+---
+
+<Info>This endpoint requires a valid Bearer token. Each user can only access their own favorites.</Info>
+
+## Endpoint
+
+**GET** `/api/favorites`
+
+## Authentication
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained from login. Format: `Bearer <token>`
+</ParamField>
+
+## Response
+
+Returns `200 OK` with an array of favorited product objects.
+
+<ResponseField name="product_id" type="integer">
+  Unique identifier of the product.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Display name of the product.
+</ResponseField>
+
+<ResponseField name="price" type="number">
+  Price of the product.
+</ResponseField>
+
+<ResponseField name="imageUrl" type="string">
+  URL of the product image.
+</ResponseField>
+
+<ResponseField name="category_id" type="integer">
+  Identifier of the category the product belongs to.
+</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request GET \
+  --url https://api.example.com/api/favorites \
+  --header 'Authorization: Bearer <token>'
+```
+
+</CodeGroup>

@@ -1,0 +1,54 @@
+---
+title: "Add to favorites"
+description: "Add a product to the authenticated user's favorites list."
+---
+
+<Info>This endpoint requires a valid Bearer token.</Info>
+
+## Endpoint
+
+**POST** `/api/favorites`
+
+## Authentication
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained from login. Format: `Bearer <token>`
+</ParamField>
+
+## Request body
+
+<ParamField body="product_id" type="integer" required>
+  The ID of the product to add to favorites.
+</ParamField>
+
+## Response
+
+Returns `201 Created` on success.
+
+```json
+{
+  "message": "Producto agregado a favoritos"
+}
+```
+
+## Errors
+
+| Status | Description |
+| ------ | ----------- |
+| 400    | Product is already in the user's favorites. |
+| 401    | Missing or invalid Bearer token. |
+| 404    | Product not found. |
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request POST \
+  --url https://api.example.com/api/favorites \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{ "product_id": 42 }'
+```
+
+</CodeGroup>

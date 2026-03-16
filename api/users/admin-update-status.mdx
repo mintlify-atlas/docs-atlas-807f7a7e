@@ -1,0 +1,76 @@
+---
+title: 'Update user status'
+description: 'Update the status of a specific user. Requires administrator privileges.'
+---
+
+<Info>This endpoint is restricted to users with the `administrador` role.</Info>
+
+## Endpoint
+
+**PUT** `/api/users/:id/status`
+
+## Authorization
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained after login. Format: `Bearer <token>`. The token must belong to a user with the `administrador` role.
+</ParamField>
+
+## Path parameters
+
+<ParamField path="id" type="integer" required>
+  The unique identifier of the user whose status will be updated.
+</ParamField>
+
+## Body parameters
+
+<ParamField body="status" type="string" required>
+  The new status to assign to the user. Accepted values: `active` or `inactive`.
+</ParamField>
+
+## Response
+
+### 200 — Success
+
+```json
+{ "message": "Estado del usuario actualizado" }
+```
+
+### 401 — Unauthorized
+
+Returned when the Authorization header is missing or the token is invalid.
+
+### 403 — Forbidden
+
+Returned when the authenticated user does not have the `administrador` role.
+
+### 404 — Not found
+
+Returned when no user exists with the provided `id`.
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request PUT \
+  --url https://api.example.com/api/users/42/status \
+  --header 'Authorization: Bearer <admin_token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "status": "inactive"
+  }'
+```
+
+</CodeGroup>
+
+<ResponseExample>
+
+```json 200
+{ "message": "Estado del usuario actualizado" }
+```
+
+```json 404
+{ "message": "Usuario no encontrado" }
+```
+
+</ResponseExample>

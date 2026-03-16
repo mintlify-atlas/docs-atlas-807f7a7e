@@ -1,0 +1,92 @@
+---
+title: 'Get my products'
+description: 'Retrieve all product listings belonging to the authenticated entrepreneur.'
+---
+
+Returns the complete list of products created by the currently authenticated entrepreneur.
+
+<Info>
+  This endpoint requires a valid Bearer token and the `emprendedor` role.
+</Info>
+
+## Request
+
+**GET** `/api/entrepreneurs/mis-productos`
+
+### Headers
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained after login. Format: `Bearer <token>`.
+</ParamField>
+
+## Response
+
+Returns an array of product objects owned by the authenticated entrepreneur.
+
+<ResponseField name="id" type="integer" required>
+  Unique identifier for the product.
+</ResponseField>
+
+<ResponseField name="name" type="string" required>
+  Product name.
+</ResponseField>
+
+<ResponseField name="description" type="string" required>
+  Full product description.
+</ResponseField>
+
+<ResponseField name="price" type="number" required>
+  Product price.
+</ResponseField>
+
+<ResponseField name="category_id" type="integer" required>
+  ID of the category this product belongs to.
+</ResponseField>
+
+<ResponseField name="imageUrl" type="string" required>
+  Cloudinary URL of the product image.
+</ResponseField>
+
+<ResponseField name="specifications" type="string" required>
+  Additional product specifications.
+</ResponseField>
+
+<ResponseField name="created_at" type="string" required>
+  ISO 8601 timestamp of when the product was created.
+</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request GET \
+  --url https://api.example.com/api/entrepreneurs/mis-productos \
+  --header 'Authorization: Bearer <token>'
+```
+
+</CodeGroup>
+
+### 200 response
+
+```json
+[
+  {
+    "id": 42,
+    "name": "Handmade Bracelet",
+    "description": "Artisan bracelet made with natural seeds.",
+    "price": 15000,
+    "category_id": 3,
+    "imageUrl": "https://res.cloudinary.com/example/image/upload/v1/bracelet.jpg",
+    "specifications": "Length: 18 cm. Material: natural seeds and thread.",
+    "created_at": "2025-11-01T14:30:00.000Z"
+  }
+]
+```
+
+## Error responses
+
+| Status | Description |
+|--------|-------------|
+| `401`  | No token provided or token is invalid. |
+| `403`  | Authenticated user does not have the `emprendedor` role. |

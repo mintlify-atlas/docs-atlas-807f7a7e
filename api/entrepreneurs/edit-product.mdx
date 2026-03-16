@@ -1,0 +1,94 @@
+---
+title: 'Edit product'
+description: 'Update an existing product listing. Supports partial updates and image re-upload via Cloudinary.'
+---
+
+Updates the specified product. Only the entrepreneur who owns the product can modify it. All body fields are optional — send only the fields you want to change.
+
+<Info>
+  This endpoint requires a valid Bearer token and the `emprendedor` role.
+</Info>
+
+## Request
+
+**PUT** `/api/entrepreneurs/:id`
+
+The request body must be sent as `multipart/form-data` to support optional image uploads.
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  The ID of the product to update.
+</ParamField>
+
+### Headers
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained after login. Format: `Bearer <token>`.
+</ParamField>
+
+<ParamField header="Content-Type" type="string" required>
+  Must be `multipart/form-data`.
+</ParamField>
+
+### Body parameters
+
+All fields are optional. Include only the fields you want to update.
+
+<ParamField body="name" type="string">
+  Updated product name.
+</ParamField>
+
+<ParamField body="description" type="string">
+  Updated product description.
+</ParamField>
+
+<ParamField body="price" type="number">
+  Updated product price.
+</ParamField>
+
+<ParamField body="category_id" type="integer">
+  Updated category ID.
+</ParamField>
+
+<ParamField body="specifications" type="string">
+  Updated product specifications.
+</ParamField>
+
+<ParamField body="image" type="file">
+  Replacement image file. When provided, the existing image is replaced and the new file is uploaded to Cloudinary.
+</ParamField>
+
+## Response
+
+### 200
+
+```json
+{
+  "message": "Producto actualizado correctamente"
+}
+```
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request PUT \
+  --url https://api.example.com/api/entrepreneurs/42 \
+  --header 'Authorization: Bearer <token>' \
+  --form 'name=Updated Bracelet' \
+  --form 'price=18000' \
+  --form 'image=@/path/to/new-image.jpg'
+```
+
+</CodeGroup>
+
+## Error responses
+
+| Status | Description |
+|--------|-------------|
+| `401`  | No token provided or token is invalid. |
+| `403`  | Authenticated user does not have the `emprendedor` role, or does not own the product. |
+| `404`  | No product found with the given ID. |
+| `500`  | Internal server error. |

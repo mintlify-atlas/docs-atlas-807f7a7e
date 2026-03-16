@@ -1,0 +1,83 @@
+---
+title: 'Get product'
+description: 'Retrieve a single product by its ID.'
+---
+
+<Note>This is a public endpoint. No authentication is required.</Note>
+
+## Endpoint
+
+```
+GET /api/products/:id
+```
+
+## Path parameters
+
+<ParamField path="id" type="integer" required>
+  The unique identifier of the product to retrieve.
+</ParamField>
+
+## Response
+
+<ResponseField name="id" type="integer">
+  Unique identifier for the product.
+</ResponseField>
+<ResponseField name="name" type="string">
+  Display name of the product.
+</ResponseField>
+<ResponseField name="description" type="string">
+  Full description of the product.
+</ResponseField>
+<ResponseField name="price" type="number">
+  Price of the product.
+</ResponseField>
+<ResponseField name="category_id" type="integer">
+  ID of the category this product belongs to.
+</ResponseField>
+<ResponseField name="entrepreneur_id" type="integer">
+  ID of the entrepreneur who created the product.
+</ResponseField>
+<ResponseField name="imageUrl" type="string">
+  URL of the product image hosted on Cloudinary. May be `null` if no image was uploaded.
+</ResponseField>
+<ResponseField name="specifications" type="string">
+  Additional product specifications. May be `null`.
+</ResponseField>
+<ResponseField name="created_at" type="string">
+  ISO 8601 timestamp of when the product was created.
+</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request GET \
+  --url https://api.example.com/api/products/1
+```
+
+</CodeGroup>
+
+### 200 response
+
+```json
+{
+  "id": 1,
+  "name": "Handmade Leather Bag",
+  "description": "Genuine leather bag handcrafted by local artisans.",
+  "price": 89.99,
+  "category_id": 3,
+  "entrepreneur_id": 7,
+  "imageUrl": "https://res.cloudinary.com/example/image/upload/v1/bag.jpg",
+  "specifications": "Dimensions: 30x20x10cm. Color: Brown.",
+  "created_at": "2026-03-10T14:32:00.000Z"
+}
+```
+
+### 404 response
+
+```json
+{
+  "message": "Product not found"
+}
+```

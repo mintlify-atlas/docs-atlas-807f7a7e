@@ -1,0 +1,82 @@
+---
+title: 'Register'
+description: 'Create a new user account in the Sena Shopping platform.'
+---
+
+Creates a new user account. The `role` field determines whether the account is a standard user or an entrepreneur (vendor) account.
+
+<Info>
+  This endpoint does not require authentication. Anyone can register a new account.
+</Info>
+
+## Request body
+
+<ParamField body="full_name" type="string" required>
+  Full name of the user.
+</ParamField>
+
+<ParamField body="email" type="string" required>
+  Email address for the account. Must be unique across all registered users.
+</ParamField>
+
+<ParamField body="password" type="string" required>
+  Account password.
+</ParamField>
+
+<ParamField body="role" type="string" default="usuario">
+  Role to assign to the new account. Accepted values:
+  - `usuario` — standard shopper account (default)
+  - `emprendedor` — entrepreneur/vendor account
+</ParamField>
+
+<ParamField body="phone" type="string">
+  Phone number for the account.
+</ParamField>
+
+## Response
+
+<ResponseField name="message" type="string" required>
+  Confirmation message indicating the account was created successfully.
+</ResponseField>
+
+## Examples
+
+<CodeGroup>
+
+```bash cURL
+curl --request POST \
+  --url https://api.senashopping.com/api/auth/register \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "full_name": "Maria Garcia",
+    "email": "maria@example.com",
+    "password": "securepassword123",
+    "role": "usuario",
+    "phone": "+573001234567"
+  }'
+```
+
+```json Request body
+{
+  "full_name": "Maria Garcia",
+  "email": "maria@example.com",
+  "password": "securepassword123",
+  "role": "usuario",
+  "phone": "+573001234567"
+}
+```
+
+```json 201 response
+{
+  "message": "Usuario registrado correctamente"
+}
+```
+
+</CodeGroup>
+
+## Error responses
+
+| Status | Description |
+| ------ | ----------- |
+| `400`  | One or more required fields (`full_name`, `email`, `password`) are missing. |
+| `400`  | The provided email address is already associated with an existing account. |

@@ -1,0 +1,59 @@
+---
+title: 'List reviews'
+description: 'Retrieve all reviews for a specific product. This endpoint is public and does not require authentication.'
+---
+
+<Info>This is a public endpoint. No authentication is required.</Info>
+
+## Endpoint
+
+**GET** `/api/reviews/:product_id`
+
+## Path parameters
+
+<ParamField path="product_id" type="integer" required>
+  The ID of the product whose reviews you want to retrieve.
+</ParamField>
+
+## Response
+
+Returns `200 OK` with an array of review objects.
+
+<ResponseField name="id" type="integer">
+  Unique identifier of the review.
+</ResponseField>
+
+<ResponseField name="product_id" type="integer">
+  ID of the product this review belongs to.
+</ResponseField>
+
+<ResponseField name="user_id" type="integer">
+  ID of the user who wrote the review.
+</ResponseField>
+
+<ResponseField name="user_name" type="string">
+  Display name of the reviewer.
+</ResponseField>
+
+<ResponseField name="rating" type="integer">
+  Rating given by the reviewer, from 1 to 5.
+</ResponseField>
+
+<ResponseField name="comment" type="string">
+  Written comment left by the reviewer.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  ISO 8601 timestamp of when the review was created.
+</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request GET \
+  --url https://api.example.com/api/reviews/42
+```
+
+</CodeGroup>

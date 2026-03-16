@@ -1,0 +1,99 @@
+---
+title: 'Roles'
+description: 'Sena Shopping uses three roles to control access to API endpoints: usuario, emprendedor, and administrador.'
+---
+
+## Overview
+
+Every authenticated user has a `role` field in their JWT payload. The `verificarRol` middleware uses this field to gate access to protected routes. There are three roles in the system:
+
+<CardGroup cols={3}>
+  <Card title="usuario" icon="user">
+    Standard buyer account. Can browse products, manage favorites, write reviews, and update their own profile.
+  </Card>
+  <Card title="emprendedor" icon="store">
+    Seller account. All `usuario` capabilities plus the ability to create and manage their own product listings.
+  </Card>
+  <Card title="administrador" icon="shield">
+    Platform admin. Full access to user management, platform stats, product moderation, and review removal.
+  </Card>
+</CardGroup>
+
+## Role definitions
+
+### `usuario`
+
+The default role for registered buyers on the platform.
+
+**Capabilities:**
+- Browse and search product listings
+- Add and remove products from their favorites (`/api/favorites`)
+- Write, edit, and delete their own reviews (`/api/reviews`)
+- View and update their own profile (`/api/users`)
+
+### `emprendedor`
+
+Assigned to sellers who list products on the platform.
+
+**Capabilities:**
+- Everything a `usuario` can do
+- Create new product listings (`POST /api/products`)
+- Edit their own products (`PUT /api/products/:id`)
+- Delete their own products (`DELETE /api/products/:id`)
+- Manage their entrepreneur profile (`/api/entrepreneurs`)
+
+### `administrador`
+
+Assigned to platform administrators.
+
+**Capabilities:**
+- Everything an `emprendedor` can do
+- List and manage all users on the platform (`/api/admin/users`)
+- Access platform-wide statistics (`/api/admin/stats`)
+- Moderate any product listing (`/api/admin/products`)
+- Remove any review (`/api/admin/reviews`)
+
+## Endpoint access by role
+
+| Endpoint | `usuario` | `emprendedor` | `administrador` |
+|---|:---:|:---:|:---:|
+| `GET /api/products` | Yes | Yes | Yes |
+| `POST /api/products` | No | Yes | Yes |
+| `PUT /api/products/:id` | No | Own only | Yes |
+| `DELETE /api/products/:id` | No | Own only | Yes |
+| `GET /api/favorites` | Yes | Yes | Yes |
+| `POST /api/favorites` | Yes | Yes | Yes |
+| `GET /api/reviews` | Yes | Yes | Yes |
+| `POST /api/reviews` | Yes | Yes | Yes |
+| `DELETE /api/reviews/:id` | Own only | Own only | Yes |
+| `GET /api/users/profile` | Yes | Yes | Yes |
+| `PUT /api/users/profile` | Yes | Yes | Yes |
+| `GET /api/entrepreneurs` | Yes | Yes | Yes |
+| `PUT /api/entrepreneurs/:id` | No | Own only | Yes |
+| `GET /api/admin/*` | No | No | Yes |
+
+## Using `verificarRol` in routes
+
+Route files apply the `verificarRol` middleware after `verifyToken` to restrict access by role. The middleware accepts one or more allowed role strings:
+
+```js
+const { verifyToken } = require("../middlewares/auth.middleware");
+const verificarRol = require("../middlewares/verificarRol");
+
+// Only entrepreneurs can create products
+router.post("/", verifyToken, verificarRol("emprendedor"), upload.single("image"), createProduct);
+
+// Only admins can access the admin panel
+router.get("/users", verifyToken, verificarRol("administrador"), getAllUsers);
+
+// Multiple roles allowed
+router.get("/profile", verifyToken, verificarRol("usuario", "emprendedor", "administrador"), getProfile);
+```
+
+The middleware returns `403 Forbidden` if `req.user.role` is not in the list of permitted roles:
+
+```json
+{ "message": "Acceso denegado: no tienes permisos" }
+```
+
+See [Middleware](/concepts/middleware) for the full implementation details.

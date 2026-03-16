@@ -1,0 +1,79 @@
+---
+title: 'Latest products'
+description: 'Retrieve the most recently created products.'
+---
+
+<Note>This is a public endpoint. No authentication is required.</Note>
+
+## Endpoint
+
+```
+GET /api/products/latest
+```
+
+## Response
+
+Returns an array of up to 4 products ordered by creation date, newest first. Each product has the same shape as the [List products](/api/products/list) response.
+
+<ResponseField name="[]" type="object[]">
+  Array of up to 4 product objects.
+
+  <Expandable title="product properties">
+    <ResponseField name="id" type="integer">
+      Unique identifier for the product.
+    </ResponseField>
+    <ResponseField name="name" type="string">
+      Display name of the product.
+    </ResponseField>
+    <ResponseField name="description" type="string">
+      Full description of the product.
+    </ResponseField>
+    <ResponseField name="price" type="number">
+      Price of the product.
+    </ResponseField>
+    <ResponseField name="category_id" type="integer">
+      ID of the category this product belongs to.
+    </ResponseField>
+    <ResponseField name="entrepreneur_id" type="integer">
+      ID of the entrepreneur who created the product.
+    </ResponseField>
+    <ResponseField name="imageUrl" type="string">
+      URL of the product image hosted on Cloudinary. May be `null` if no image was uploaded.
+    </ResponseField>
+    <ResponseField name="specifications" type="string">
+      Additional product specifications. May be `null`.
+    </ResponseField>
+    <ResponseField name="created_at" type="string">
+      ISO 8601 timestamp of when the product was created.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request GET \
+  --url https://api.example.com/api/products/latest
+```
+
+</CodeGroup>
+
+### 200 response
+
+```json
+[
+  {
+    "id": 12,
+    "name": "Ceramic Plant Pot",
+    "description": "Hand-painted ceramic pot, perfect for indoor plants.",
+    "price": 24.50,
+    "category_id": 5,
+    "entrepreneur_id": 2,
+    "imageUrl": "https://res.cloudinary.com/example/image/upload/v1/pot.jpg",
+    "specifications": null,
+    "created_at": "2026-03-15T09:00:00.000Z"
+  }
+]
+```

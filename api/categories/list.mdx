@@ -1,0 +1,54 @@
+---
+title: 'List categories'
+description: 'Retrieve all product categories. Use this to populate dropdowns and filter products by category.'
+---
+
+<Note>This is a public endpoint. No authentication is required.</Note>
+
+## Endpoint
+
+```
+GET /api/categories
+```
+
+## Response
+
+<ResponseField name="[]" type="object[]">
+  Array of category objects.
+
+  <Expandable title="properties">
+    <ResponseField name="id" type="integer">
+      Unique identifier for the category.
+    </ResponseField>
+    <ResponseField name="name" type="string">
+      Display name of the category.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<Info>
+  Use the `id` values returned here as the `category_id` field when [creating a product](/api/products/create) or filtering the product list.
+</Info>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request GET \
+  --url https://api.example.com/api/categories
+```
+
+</CodeGroup>
+
+### 200 response
+
+```json
+[
+  { "id": 1, "name": "Ropa" },
+  { "id": 2, "name": "Accesorios" },
+  { "id": 3, "name": "Bolsos" },
+  { "id": 4, "name": "Joyería" },
+  { "id": 5, "name": "Decoración" }
+]
+```

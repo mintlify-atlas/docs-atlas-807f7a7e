@@ -1,0 +1,44 @@
+---
+title: 'Remove a product'
+description: 'Permanently delete a product from the platform. Requires administrator role.'
+---
+
+<Warning>This action is permanent and cannot be undone. The product and all associated data will be deleted.</Warning>
+
+## Endpoint
+
+**DELETE** `/api/admin/productos/:id`
+
+## Authentication
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token for a user with the `administrador` role. Format: `Bearer <token>`
+</ParamField>
+
+## Path parameters
+
+<ParamField path="id" type="integer" required>
+  The ID of the product to delete.
+</ParamField>
+
+## Response
+
+Returns `200 OK` on success.
+
+```json
+{
+  "message": "Producto eliminado"
+}
+```
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request DELETE \
+  --url https://api.example.com/api/admin/productos/42 \
+  --header 'Authorization: Bearer <admin-token>'
+```
+
+</CodeGroup>

@@ -1,0 +1,109 @@
+---
+title: 'Create product'
+description: 'Create a new product listing. Requires an authenticated entrepreneur account.'
+---
+
+<Warning>
+  This endpoint requires authentication. Only users with the `emprendedor` role can create products.
+</Warning>
+
+## Endpoint
+
+```
+POST /api/products
+```
+
+## Authentication
+
+Include a valid JWT in the `Authorization` header.
+
+```
+Authorization: Bearer <token>
+```
+
+<Info>
+  The `entrepreneur_id` field on the created product is set automatically from the authenticated user's JWT. You do not need to provide it in the request body.
+</Info>
+
+## Request body
+
+Send the request as `multipart/form-data` to support image uploads.
+
+<ParamField body="name" type="string" required>
+  Display name of the product.
+</ParamField>
+
+<ParamField body="price" type="number" required>
+  Price of the product.
+</ParamField>
+
+<ParamField body="category_id" type="integer" required>
+  ID of the category this product belongs to. See [List categories](/api/categories/list) to retrieve available category IDs.
+</ParamField>
+
+<ParamField body="description" type="string">
+  Full description of the product.
+</ParamField>
+
+<ParamField body="specifications" type="string">
+  Additional product specifications such as dimensions, materials, or colors.
+</ParamField>
+
+<ParamField body="image" type="file">
+  Product image file. Uploaded to Cloudinary. Supported formats: JPEG, PNG, WebP.
+</ParamField>
+
+## Response
+
+### 201
+
+<ResponseField name="message" type="string">
+  Confirmation message.
+</ResponseField>
+<ResponseField name="productId" type="integer">
+  The ID of the newly created product.
+</ResponseField>
+
+## Errors
+
+| Status | Description |
+|--------|-------------|
+| 400    | Missing required fields (`name`, `price`, or `category_id`). |
+| 401    | No token provided or token is invalid. |
+| 403    | Authenticated user does not have the `emprendedor` role. |
+| 500    | Internal server error. |
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request POST \
+  --url https://api.example.com/api/products \
+  --header 'Authorization: Bearer <token>' \
+  --form 'name=Handmade Leather Bag' \
+  --form 'price=89.99' \
+  --form 'category_id=3' \
+  --form 'description=Genuine leather bag handcrafted by local artisans.' \
+  --form 'specifications=Dimensions: 30x20x10cm. Color: Brown.' \
+  --form 'image=@/path/to/image.jpg'
+```
+
+</CodeGroup>
+
+### 201 response
+
+```json
+{
+  "message": "Producto creado correctamente",
+  "productId": 42
+}
+```
+
+### 400 response
+
+```json
+{
+  "message": "Faltan campos obligatorios"
+}
+```

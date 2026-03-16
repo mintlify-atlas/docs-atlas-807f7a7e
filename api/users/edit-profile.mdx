@@ -1,0 +1,78 @@
+---
+title: "Edit profile"
+description: "Update the authenticated user's profile fields."
+---
+
+<Info>This endpoint requires a valid Bearer token. Any authenticated role may access it.</Info>
+
+## Endpoint
+
+**PUT** `/api/users/perfil`
+
+## Authorization
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained after login. Format: `Bearer <token>`
+</ParamField>
+
+## Body parameters
+
+<ParamField body="full_name" type="string">
+  Updated full name of the user.
+</ParamField>
+
+<ParamField body="email" type="string">
+  Updated email address. Must be unique across all accounts.
+</ParamField>
+
+<ParamField body="phone" type="string">
+  Updated phone number.
+</ParamField>
+
+<Note>All body parameters are optional. Only the fields you include will be updated.</Note>
+
+## Response
+
+### 200 — Success
+
+```json
+{ "message": "Perfil actualizado correctamente" }
+```
+
+### 400 — Email already taken
+
+Returned when the provided email is already associated with another account.
+
+### 401 — Unauthorized
+
+Returned when the Authorization header is missing or the token is invalid.
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request PUT \
+  --url https://api.example.com/api/users/perfil \
+  --header 'Authorization: Bearer <your_token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "full_name": "Maria Lopez",
+    "email": "maria@example.com",
+    "phone": "+1234567890"
+  }'
+```
+
+</CodeGroup>
+
+<ResponseExample>
+
+```json 200
+{ "message": "Perfil actualizado correctamente" }
+```
+
+```json 400
+{ "message": "El email ya está en uso" }
+```
+
+</ResponseExample>

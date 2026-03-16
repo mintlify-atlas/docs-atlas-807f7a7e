@@ -1,0 +1,103 @@
+---
+title: 'Database'
+description: 'Sena Shopping uses a MySQL connection pool managed by mysql2/promise. All services query the database through the shared pool instance.'
+---
+
+## Overview
+
+The database layer is a single MySQL 2 connection pool configured in `src/config/db.js`. The pool is initialized when the server starts (via `require("./config/db")` in `server.js`) and exported as a singleton that all service files import.
+
+## Configuration
+
+```js
+const mysql = require("mysql2/promise");
+require("dotenv").config();
+
+const connection = mysql.createPool({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  port: process.env.DB_PORT,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+});
+
+module.exports = connection;
+```
+
+## Pool settings
+
+| Option | Value | Description |
+|---|---|---|
+| `waitForConnections` | `true` | Queue requests when all connections are in use instead of returning an error immediately |
+| `connectionLimit` | `10` | Maximum number of simultaneous MySQL connections in the pool |
+| `queueLimit` | `0` | Unlimited queue size for pending connection requests |
+
+<Note>
+  With `queueLimit: 0`, requests will wait indefinitely for a free connection. If you experience slow responses under heavy load, consider setting an explicit limit and handling the resulting errors in your service layer.
+</Note>
+
+## Environment variables
+
+All connection parameters are read from environment variables. Set these in your `.env` file:
+
+<ParamField path="DB_HOST" type="string" required>
+  Hostname or IP address of the MySQL server. Use `localhost` for a local installation.
+</ParamField>
+
+<ParamField path="DB_USER" type="string" required>
+  MySQL user account with read/write access to the target database.
+</ParamField>
+
+<ParamField path="DB_PASSWORD" type="string" required>
+  Password for the MySQL user account.
+</ParamField>
+
+<ParamField path="DB_NAME" type="string" required>
+  Name of the MySQL database to connect to (e.g., `sena_shopping`).
+</ParamField>
+
+<ParamField path="DB_PORT" type="number" required default="3306">
+  TCP port MySQL is listening on. Defaults to `3306` for standard installations.
+</ParamField>
+
+## How services use the pool
+
+The pool is loaded once in `server.js`:
+
+```js
+// server.js
+require("./config/db");
+```
+
+Individual service files import the same pool instance and call `pool.query()` to execute parameterized SQL:
+
+```js
+const pool = require("../config/db");
+
+// Fetch all products in a category
+const getProductsByCategory = async (categoryId) => {
+  const [rows] = await pool.query(
+    "SELECT * FROM products WHERE category_id = ?",
+    [categoryId]
+  );
+  return rows;
+};
+```
+
+<Tip>
+  Always use parameterized queries (`?` placeholders) rather than string interpolation. The `mysql2` driver escapes values automatically, preventing SQL injection.
+</Tip>
+
+## Project structure reference
+
+```
+src/
+├── config/
+│   └── db.js          # Pool creation and export
+├── server.js          # Loads db.js on startup
+├── services/          # Import pool and call pool.query()
+└── controllers/       # Call service functions
+```

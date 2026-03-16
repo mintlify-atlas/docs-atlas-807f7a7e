@@ -1,0 +1,51 @@
+---
+title: "Remove from favorites"
+description: "Remove a product from the authenticated user's favorites list."
+---
+
+<Info>This endpoint requires a valid Bearer token.</Info>
+
+## Endpoint
+
+**DELETE** `/api/favorites/:product_id`
+
+## Authentication
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token obtained from login. Format: `Bearer <token>`
+</ParamField>
+
+## Path parameters
+
+<ParamField path="product_id" type="integer" required>
+  The ID of the product to remove from favorites.
+</ParamField>
+
+## Response
+
+Returns `200 OK` on success.
+
+```json
+{
+  "message": "Producto eliminado de favoritos"
+}
+```
+
+## Errors
+
+| Status | Description |
+| ------ | ----------- |
+| 401    | Missing or invalid Bearer token. |
+| 404    | Product is not in the user's favorites. |
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request DELETE \
+  --url https://api.example.com/api/favorites/42 \
+  --header 'Authorization: Bearer <token>'
+```
+
+</CodeGroup>

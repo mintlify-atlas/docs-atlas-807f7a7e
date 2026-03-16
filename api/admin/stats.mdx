@@ -1,0 +1,48 @@
+---
+title: 'Platform statistics'
+description: 'Retrieve high-level statistics about the platform. Requires administrator role.'
+---
+
+<Warning>This endpoint is restricted to users with the `administrador` role.</Warning>
+
+## Endpoint
+
+**GET** `/api/admin/stats`
+
+## Authentication
+
+<ParamField header="Authorization" type="string" required>
+  Bearer token for a user with the `administrador` role. Format: `Bearer <token>`
+</ParamField>
+
+## Response
+
+Returns `200 OK` with a statistics object.
+
+<ResponseField name="total_users" type="integer">
+  Total number of registered users on the platform.
+</ResponseField>
+
+<ResponseField name="total_products" type="integer">
+  Total number of products listed on the platform.
+</ResponseField>
+
+<ResponseField name="total_entrepreneurs" type="integer">
+  Total number of entrepreneur accounts.
+</ResponseField>
+
+<ResponseField name="total_reviews" type="integer">
+  Total number of reviews submitted across all products.
+</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl --request GET \
+  --url https://api.example.com/api/admin/stats \
+  --header 'Authorization: Bearer <admin-token>'
+```
+
+</CodeGroup>

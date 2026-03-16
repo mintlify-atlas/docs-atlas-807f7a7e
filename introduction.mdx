@@ -1,0 +1,62 @@
+---
+title: Introduction
+description: Overview of the Sena Shopping Backend API
+---
+
+# Sena Shopping Backend
+
+Sena Shopping Backend is a RESTful API built with Express.js that powers the Sena Shopping e-commerce platform. It provides a complete backend for managing products, user accounts, entrepreneurs, reviews, favorites, and administrative operations.
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get the server running locally in minutes
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Learn how JWT authentication and roles work
+  </Card>
+  <Card title="API Reference" icon="code" href="/api/auth/register">
+    Explore all available endpoints
+  </Card>
+  <Card title="Core Concepts" icon="lightbulb" href="/concepts/roles">
+    Understand roles, middleware, and the database
+  </Card>
+</CardGroup>
+
+## What this API does
+
+The Sena Shopping Backend exposes a set of HTTP endpoints that a frontend application consumes to provide a full e-commerce experience:
+
+- **Authentication** — Register, log in, and reset passwords securely with bcrypt and JWT
+- **Product catalog** — Browse all products, search with suggestions, view the latest additions
+- **Entrepreneur portal** — Entrepreneurs can list, create, update, and delete their own products, with image uploads via Cloudinary
+- **User management** — Users can view and edit their profiles, change passwords, and request seller status
+- **Favorites** — Authenticated users can save and manage a list of favorite products
+- **Reviews** — Any logged-in user can post, edit, and delete reviews on products
+- **Admin panel** — Administrators can view platform statistics, manage products, and moderate reviews
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Runtime | Node.js |
+| Framework | Express.js 5 |
+| Database | MySQL (via mysql2 connection pool) |
+| Authentication | JSON Web Tokens (jsonwebtoken) |
+| Password hashing | bcrypt |
+| File uploads | Multer + Cloudinary |
+| Email delivery | Resend |
+| Environment config | dotenv |
+
+## User roles
+
+The API enforces three distinct roles:
+
+| Role | Description |
+|---|---|
+| `usuario` | Standard shopper: browse products, manage favorites and reviews, update profile |
+| `emprendedor` | Seller: everything a `usuario` can do, plus create and manage their own products |
+| `administrador` | Platform admin: full access including stats, product moderation, and user management |
+
+<Note>
+  Role-based access is enforced by the `verificarRol` middleware. Accessing a protected endpoint without the correct role returns `403 Forbidden`.
+</Note>
