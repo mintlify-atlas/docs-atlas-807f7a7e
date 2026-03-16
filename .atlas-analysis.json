@@ -1,0 +1,108 @@
+{
+  "projectType": "api-service",
+  "projectName": "Sena Shopping Backend",
+  "projectDescription": "A RESTful Express.js API backend powering the Sena Shopping e-commerce platform, providing authentication, product catalog, entrepreneur management, reviews, and favorites.",
+  "theme": "sequoia",
+  "primaryColor": "#09a6dd",
+  "lightColor": "#0e1544",
+  "darkColor": "#c6b3e6",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart", "authentication"]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": ["concepts/roles", "concepts/middleware", "concepts/database"]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Auth",
+            "pages": ["api/auth/register", "api/auth/login", "api/auth/forgot-password", "api/auth/reset-password"]
+          },
+          {
+            "group": "Products",
+            "pages": ["api/products/list", "api/products/get", "api/products/create", "api/products/latest", "api/products/suggestions"]
+          },
+          {
+            "group": "Categories",
+            "pages": ["api/categories/list"]
+          },
+          {
+            "group": "Entrepreneurs",
+            "pages": ["api/entrepreneurs/list", "api/entrepreneurs/my-products", "api/entrepreneurs/edit-product", "api/entrepreneurs/delete-product"]
+          },
+          {
+            "group": "Users",
+            "pages": ["api/users/profile", "api/users/edit-profile", "api/users/change-password", "api/users/request-seller", "api/users/deactivate", "api/users/admin-list", "api/users/admin-update-status"]
+          },
+          {
+            "group": "Favorites",
+            "pages": ["api/favorites/list", "api/favorites/add", "api/favorites/remove"]
+          },
+          {
+            "group": "Reviews",
+            "pages": ["api/reviews/list", "api/reviews/add", "api/reviews/edit", "api/reviews/remove"]
+          },
+          {
+            "group": "Admin",
+            "pages": ["api/admin/stats", "api/admin/products", "api/admin/remove-product", "api/admin/remove-review"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "JWT-based authentication with role-based access control (usuario, emprendedor, administrador)",
+    "Product catalog with search suggestions, latest products, and image uploads via Cloudinary",
+    "Entrepreneur management: create, edit, and delete own products",
+    "User profile management including password change and seller upgrade requests",
+    "Favorites system for authenticated users",
+    "Product reviews with CRUD operations",
+    "Admin dashboard with platform statistics, product moderation, and review removal",
+    "Password reset via email using Resend service",
+    "MySQL database with connection pooling via mysql2"
+  ],
+  "publicApiSurface": [
+    "POST /api/auth/register",
+    "POST /api/auth/login",
+    "POST /api/auth/forgot-password",
+    "POST /api/auth/reset-password",
+    "GET /api/products",
+    "GET /api/products/:id",
+    "GET /api/products/latest",
+    "GET /api/products/suggestions?q=",
+    "POST /api/products (entrepreneur only)",
+    "GET /api/categories",
+    "GET /api/entrepreneurs",
+    "GET /api/entrepreneurs/mis-productos (entrepreneur only)",
+    "PUT /api/entrepreneurs/:id (entrepreneur only)",
+    "DELETE /api/entrepreneurs/:id (entrepreneur only)",
+    "GET /api/users/perfil",
+    "PUT /api/users/perfil",
+    "PUT /api/users/cambiar-password",
+    "PUT /api/users/solicitar-vendedor",
+    "PUT /api/users/darse-de-baja",
+    "GET /api/users (admin only)",
+    "PUT /api/users/:id/status (admin only)",
+    "GET /api/favorites",
+    "POST /api/favorites",
+    "DELETE /api/favorites/:product_id",
+    "GET /api/reviews/:product_id",
+    "POST /api/reviews",
+    "PUT /api/reviews/:id",
+    "DELETE /api/reviews/:id",
+    "GET /api/admin/stats (admin only)",
+    "GET /api/admin/productos (admin only)",
+    "DELETE /api/admin/productos/:id (admin only)",
+    "DELETE /api/admin/reviews/:id (admin only)"
+  ]
+}
